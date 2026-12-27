@@ -23,3 +23,5 @@ On Windows, use `py -3` in place of `python` if needed. Catalog entries are cand
 5. Use the [20-task benchmark](../README.md#benchmark-20-everyday-tasks) as a manual checklist until automation is implemented.
 
 For container plans see [Docker deployment](docker-deployment-plan.md). This repository does not yet provide a validated turnkey Compose deployment. See [profiles](profiles.md) and [troubleshooting](troubleshooting.md).
+
+To test alongside an existing local installation, use the [experimental Docker sandbox](../sandbox/README.md), with separate data and credentials.

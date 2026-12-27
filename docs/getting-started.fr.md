@@ -23,3 +23,5 @@ Sous Windows, utilisez `py -3` à la place de `python` au besoin. Le catalogue c
 5. Utilisez le [benchmark de 20 tâches](../README.md#benchmark-20-everyday-tasks) comme liste manuelle tant que son automatisation reste à faire.
 
 Consultez le [plan Docker](docker-deployment-plan.md), les [profils](profiles.md) et le [dépannage](troubleshooting.md). Le dépôt ne fournit pas encore de déploiement Compose validé prêt à l’emploi.
+
+Pour tester en parallèle de votre installation locale, utilisez le [sandbox Docker expérimental](../sandbox/README.md), avec des données et identifiants séparés.
