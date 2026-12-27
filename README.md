@@ -1,5 +1,8 @@
 # Hermes + Oh My Hermes + OmniRoute: ChatGPT Productivity Roadmap
 
+> **Documentation / Wiki** — [Accueil du wiki](docs/wiki/Home.md) · [Démarrer en français](docs/getting-started.fr.md) · [Get started in English](docs/getting-started.en.md) · [Contribuer](CONTRIBUTING.md)
+
+
 ## Objective
 
 Build a reliable, general-purpose AI workstation around Hermes Agent, **Oh My Hermes (OMH) as the base operating and orchestration framework**, OmniRoute as the model gateway, and **Agent Master Skills as the community skill source**, using legitimate free-tier model access (e.g., Claude Sonnet 4.5, Qwen, and other available models). Aim for comparable **end-to-end task productivity**, not identical model intelligence or an imitation of the ChatGPT interface.
