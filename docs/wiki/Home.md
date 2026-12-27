@@ -6,6 +6,7 @@ Bienvenue dans la documentation durable de bug-free-sniffle, une feuille de rout
 
 - [Démarrer en français](../getting-started.fr.md) · [Get started in English](../getting-started.en.md)
 - [Architecture et responsabilités](Architecture.md)
+- [Sandbox Docker isolé](../../sandbox/README.md)
 - [Profils de ressources](../profiles.md)
 - [Catalogue de skills](../skill-catalog.md)
 - [Benchmarks et résultats](Benchmarks.md)
