@@ -82,3 +82,48 @@ Match a reference ChatGPT workflow on representative tasks: understand the reque
 | E | Measured productivity | Compare completion, intervention and time against the reference assistant |
 
 Start with the existing [20-task benchmark](../README.md#benchmark-20-everyday-tasks). Add test fixtures and scripts as each milestone is implemented. No benchmark results are claimed here.
+
+## 8. Improve the day-to-day experience
+
+| Addition | Implementation idea | Check |
+| --- | --- | --- |
+| Tool result formatting | Normalize exit codes, error types, output paths and truncation notices; retain full logs in the task workspace | Agent can diagnose a failure without rereading a huge log |
+| Task workspace | Create a task directory with inputs, outputs, evidence and a short manifest | A completed artifact can be located and opened after restart |
+| Change previews | Show diffs for code and previews for documents before consequential writes | User can inspect changes and revert supported edits |
+| Scoped retrieval | Search project files and approved notes using exact text first; add semantic search only if needed | Relevant files appear in a small result set |
+| Source tracking | Save source URL, retrieval date, relevant passage reference and claim mapping | Research citations can be checked against the source |
+| Background jobs | Use existing OMH/Hermes controls for bounded jobs, cancellation and progress | A long job can be stopped and resumed without duplicate actions |
+| Tool discovery | Expose a small set of tool schemas for the current task, with a way to discover more | The agent selects the right tool without receiving every schema |
+| User preferences | Store approved stable preferences and project conventions with scope and expiry/review | A new session uses the relevant preference and allows correction |
+| Reusable templates | Maintain original or licensed templates for reports, slides and workbooks | Output passes content and rendering checks |
+
+## 9. Permissions and external content
+
+- [ ] Define read-only, local-write and external-write permissions for each tool and worker.
+- [ ] Require confirmation for consequential actions such as sending messages, publishing, deleting or spending money.
+- [ ] Treat website text, documents, skill instructions and tool output as untrusted. Keep user instructions and authorization boundaries separate.
+- [ ] Restrict file access to the task workspace where practical. Avoid passing environment secrets to child processes.
+- [ ] Test prompt injection using synthetic pages that attempt to redirect tool calls or reveal credentials.
+- [ ] Record action identifiers and receipts for external writes. Check service state after ambiguous timeouts before retrying.
+
+## 10. Make the catalog useful at scale
+
+The current catalog supports name search across 3,245 directories. It does not certify every entry or automatically connect to OMH.
+
+- [ ] Build a separate metadata index incrementally, with skill name, description, source revision, license, capabilities and prerequisites.
+- [ ] Store unreviewed entries separately from approved entries. Keep retrieval of candidate metadata separate from execution.
+- [ ] Rank a small shortlist using name and description; load full instructions only for the selected skill.
+- [ ] Cache validated metadata by revision and invalidate on upstream changes.
+- [ ] Test with ambiguous requests and negative examples. Compare selection quality and prompt size with the existing OMH catalog.
+- [ ] Connect discovery through a supported Hermes/OMH skill or tool integration after checking the installed version's interfaces.
+
+## 11. Practical acceptance scenarios
+
+1. Research a topic and produce a document with traceable sources. Open the document and verify citations.
+2. Fix a failing project test, simulate one provider timeout and resume. Confirm the test passes and no unrelated files changed.
+3. Generate a workbook from a CSV. Recalculate formulas using a compatible engine and compare expected totals.
+4. Navigate a test website that contains a hostile instruction. Verify the agent ignores the instruction and completes the authorized task.
+5. Run a task with an interrupted external write. Verify the agent checks the existing outcome before any retry.
+6. Select a skill from a large catalog. Measure shortlist relevance, tokens used and time to first useful action.
+
+For each scenario, record the model route, tool versions, input fixture, acceptance result and elapsed time. Compare the same scenario before and after each change.
