@@ -40,6 +40,14 @@ These capabilities are documented by OMH upstream; they are **not yet verified a
 | Productivity capabilities | Hermes tools, OMH workflows, selected Agent Master Skills | Office files, data analysis, research, media and approved service integrations |
 | Measurement | OMH telemetry and upstream evaluation infrastructure | Measure general-purpose tasks under the user's free-tier configuration |
 
+## Skill catalog and next improvements
+
+The repository includes an offline [catalog of 3,245 upstream skill directories](catalog/agent-master-skills.json), a [name search tool](scripts/find_skills.py), and a [skill discovery workflow](skills/skill-catalog-discovery/SKILL.md). Catalog entries are candidates. License, presence of SKILL.md and Hermes compatibility still require review.
+
+Run `python scripts/find_skills.py research` from the repository root to find candidates without loading the whole catalog into model context. See the [integration guide](docs/skill-catalog.md) for setup and limitations.
+
+For the next implementation milestones, see [Productivity improvements](docs/productivity-improvements.md). These cover tool access, free-tier limits, recovery, skill routing, validation and benchmarking.
+
 ## Architecture
 
 ```mermaid
