@@ -2,6 +2,8 @@
 
 ## Objective
 
+**Exigence explicite du propriétaire : livrer à la fois le framework Oh My Hermes (OMH) et son application graphique dédiée Omher. Les deux sont obligatoires.** Installer le plugin OMH dans Hermes Desktop standard, ouvrir la Webapp Hermes ou fournir une interface prototype ne remplace pas l’intégration d’Omher. Voir le [périmètre attendu et les critères de validation](docs/required-deliverables.md) et le [suivi #65](https://github.com/mrchat345/bug-free-sniffle/issues/65).
+
 Build a reliable, general-purpose AI workstation around Hermes Agent, **Oh My Hermes (OMH) as the base operating and orchestration framework**, OmniRoute as the model gateway, and **Agent Master Skills as the community skill source**, using legitimate free-tier model access (e.g., Claude Sonnet 4.5, Qwen, and other available models). Aim for comparable **end-to-end task productivity**, not identical model intelligence or an imitation of the ChatGPT interface.
 
 The target is an assistant that understands a request, plans when necessary, executes real actions, handles recoverable errors, checks its results, and delivers usable work with minimal supervision.
@@ -15,7 +17,8 @@ This repository is the customization and integration project. It does not need t
 | Upstream | Role in this project |
 | --- | --- |
 | [Hermes Agent](https://github.com/NousResearch/hermes-agent) | Core assistant runtime; native tool execution, sessions, gateway and model API access |
-| [Oh My Hermes](https://github.com/rlaope/oh-my-hermes) | Base framework: task orchestration, routing categories, DAGs, persistent goals, specialist agents, memory, verification, and terminal/desktop surfaces |
+| [Oh My Hermes framework (OMH)](https://github.com/rlaope/oh-my-hermes) | Required operating/orchestration framework: plugin, skills, routing, DAGs, persistent goals, specialist agents, memory and verification |
+| [Omher desktop](https://omher.app/) | Required visual application from Oh My Hermes, connected to the same Hermes/OMH environment; distinct from standard Hermes Desktop |
 | [OmniRoute](https://github.com/ahmadkl/OmniRoute) | OpenAI-compatible model gateway: permitted free-tier providers, model aliases, availability and provider failover |
 | [Agent Master Skills](https://github.com/LeoYeAI/agent-master-skills) | External catalog of candidate domain skills; add reviewed, compatible, licensed skills selectively |
 | This repository | Integration configuration, approved skill manifests, original gap-filling skills/adapters, fault-injection tests, productivity benchmarks and deployment documentation |
