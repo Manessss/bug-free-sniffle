@@ -118,12 +118,17 @@ def setup(args):
         raise RuntimeError('URL OmniRoute invalide.')
     cfg = {'base_url': base, 'credential_source': str(source) if source else None,
            'hermes': executable('hermes'), 'omh': executable('omh')}
-    models = [item['id'] for item in api(cfg, '/models').get('data', [])]
+    catalog = {item['id']: item for item in api(cfg, '/models').get('data', [])}
+    models = list(catalog)
+    def compatible(name):
+        item = catalog.get(name, {})
+        window = item.get('max_input_tokens') or item.get('context_length')
+        return name in catalog and (not isinstance(window, (int, float)) or window >= 64000)
     model = args.model or native.get('default')
-    if model not in models:
+    if not compatible(model):
         if args.model:
-            raise RuntimeError('Modèle absent de /v1/models : ' + model)
-        model = 'balanced-free' if 'balanced-free' in models else None
+            raise RuntimeError('Modèle absent ou contexte annoncé inférieur aux 64K requis par Hermes : ' + model)
+        model = next((name for name in ('balanced-free', 'kc/nvidia/nemotron-3.5-lightning:free') if compatible(name)), None)
     if not model:
         raise RuntimeError('Choisir un modèle réellement exposé avec --model.')
     cfg['model'] = model
@@ -151,7 +156,9 @@ def setup(args):
 
 def doctor():
     cfg = settings()
-    models = [item['id'] for item in api(cfg, '/models').get('data', [])]
+    catalog = {item['id']: item for item in api(cfg, '/models').get('data', [])}
+    models = list(catalog)
+    window = catalog.get(cfg['model'], {}).get('max_input_tokens') or catalog.get(cfg['model'], {}).get('context_length')
     proc = subprocess.run(omh_command(cfg, 'doctor', '--no-personal-files', '--no-state-write', '--json'),
                           env=environment(cfg), cwd=ROOT, capture_output=True, text=True,
                           encoding='utf-8', errors='replace', timeout=60)
@@ -161,7 +168,9 @@ def doctor():
     except ValueError:
         omh = {'ok': False, 'error': redact(proc.stderr[-1500:], cfg)}
     report = {'endpoint': cfg['base_url'], 'model': cfg['model'],
-              'authenticated': True, 'model_exposed': cfg['model'] in models, 'omh': omh}
+              'authenticated': True, 'model_exposed': cfg['model'] in models,
+              'advertised_context': window,
+              'context_compatible': not isinstance(window, (int, float)) or window >= 64000, 'omh': omh}
     save(STATE / 'doctor.json', report)
     return report
 
@@ -343,7 +352,7 @@ def main():
     if args.command == 'doctor':
         report = doctor()
         print(json.dumps(report, ensure_ascii=False, indent=2))
-        return 0 if report['model_exposed'] and report['omh']['ok'] else 1
+        return 0 if report['model_exposed'] and report['context_compatible'] and report['omh']['ok'] else 1
     if args.command == 'serve':
         from prototype_server import serve
         serve(args.port)

@@ -9,20 +9,20 @@ Installer Python 3.11+, Hermes Agent et OMH avec leurs installateurs officiels. 
 ```powershell
 py -3 -m pip install -r requirements.txt
 # Réutiliser explicitement la configuration Hermes qui possède déjà l’accès au routeur :
-py -3 workstation.py setup --hermes-config "$env:LOCALAPPDATA\hermes\config.yaml" --model balanced-free
+py -3 workstation.py setup --hermes-config "$env:LOCALAPPDATA\hermes\config.yaml" --model kc/nvidia/nemotron-3.5-lightning:free
 py -3 workstation.py doctor
 py -3 workstation.py demo
-.\start-workstation.ps1
+.\start-workstation.ps1 -Prototype
 ```
 
 Ouvrir http://127.0.0.1:8766. Pour une configuration sans Hermes préconfiguré :
 
 ```powershell
 $env:OMNIROUTE_API_KEY = '<clé locale>'
-py -3 workstation.py setup --base-url http://127.0.0.1:20128/v1 --model balanced-free
+py -3 workstation.py setup --base-url http://127.0.0.1:20128/v1 --model kc/nvidia/nemotron-3.5-lightning:free
 ```
 
-Le modèle doit être réellement annoncé par `/v1/models`. Le nom `balanced-free` est propre à l’instance testée ; choisir votre propre modèle si nécessaire. Une liste de modèles ne prouve pas à elle seule que tous les fournisseurs sont autorisés ou disponibles.
+Le modèle doit être réellement annoncé par `/v1/models`, avec au moins 64K de contexte lorsqu'une limite est annoncée. Choisir votre propre modèle autorisé si cette route n’existe pas. Sur l’instance testée, le combo `balanced-free` annonce maintenant 2K et ne convient plus à un nouveau démarrage Hermes ; la route gratuite directe Nemotron annonce un million de tokens. Une liste de modèles ne prouve pas à elle seule que tous les fournisseurs sont autorisés ou disponibles.
 
 ## Utilisation
 

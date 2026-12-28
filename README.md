@@ -2,7 +2,7 @@
 
 ## Prototype utilisable
 
-Le [prototype local](docs/prototype.md) permet d’exécuter une tâche Hermes avec OMH, d’observer les outils et de télécharger les livrables depuis `http://127.0.0.1:8766`. Il utilise l’OmniRoute que vous avez déjà lancé. Commencer par `py -3 workstation.py setup --hermes-config <votre-config-Hermes> --model <votre-modèle>`, puis `py -3 workstation.py demo` et `py -3 workstation.py serve`.
+L’[interface officielle Hermes](docs/official-webapp.md) utilise le profil OMH configuré et votre OmniRoute existant : `start-workstation.ps1` ouvre Hermes Desktop sur Windows, `start-workstation.ps1 -Web` ouvre la Webapp officielle. Le [prototype local](docs/prototype.md) reste accessible explicitement avec `start-workstation.ps1 -Prototype`. Pour configurer un nouveau poste : `py -3 workstation.py setup --hermes-config <votre-config-Hermes> --model <votre-modèle>`, puis `py -3 workstation.py demo`.
 
 ## Objective
 
