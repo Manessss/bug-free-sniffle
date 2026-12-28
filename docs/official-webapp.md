@@ -10,7 +10,7 @@ From this repository in PowerShell:
 .\start-hermes-webapp.ps1
 ```
 
-`start-workstation.ps1 -Web` also opens the official web app. Without flags, `start-workstation.ps1` opens native Hermes Desktop on Windows. The web launcher sets `HERMES_HOME` to `.prototype/profiles/workstation` and `OMH_HOME` to `.prototype/omh` for this invocation, and restores the caller's environment afterwards. Hermes starts its own gateway and serves the app on http://127.0.0.1:9120. The named profile is selected by Hermes' launch link.
+`start-workstation.ps1 -Web` also opens the official web app. Without flags, `start-workstation.ps1` opens the required Omher application; `-Hermes` selects native Hermes Desktop instead. The web launcher sets `HERMES_HOME` to `.prototype/profiles/workstation` and `OMH_HOME` to `.prototype/omh` for this invocation, and restores the caller's environment afterwards. Hermes starts its own gateway and serves the app on http://127.0.0.1:9120. The named profile is selected by Hermes' launch link.
 
 The first run builds the official browser bundle using Hermes' managed dependencies. Subsequent launches reuse the built bundle when current. There is no replacement frontend or custom chat backend on this path.
 
@@ -32,7 +32,7 @@ The earlier prototype UI remains available explicitly with `start-workstation.ps
 
 ## Native Windows application
 
-Run `start-hermes-desktop.ps1` (or `start-workstation.ps1` without flags) to open the installed official Windows app with the `workstation` agent explicitly selected. Existing packaged files are reused when present. The CLI installation and gateway remain native Windows processes; only the already-running OmniRoute service uses Docker.
+Run `start-hermes-desktop.ps1` (or `start-workstation.ps1 -Hermes`) to open the installed official Hermes Windows app with the `workstation` agent explicitly selected. This standard interface is distinct from the required [Omher visual application](omher.md). Existing packaged files are reused when present. The CLI installation and gateway remain native Windows processes; only the already-running OmniRoute service uses Docker.
 
 `install-hermes-shortcut.ps1` creates a **Hermes OMH** desktop shortcut to that launcher, without replacing an existing shortcut or changing the machine's PowerShell policy.
 

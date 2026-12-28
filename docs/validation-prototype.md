@@ -51,3 +51,19 @@ La validation suivante concerne le passage à l’application officielle Windows
 - Le diagnostic OMH reste réussi (70 contrôles, zéro blocage). OmniRoute et Redis demeurent dans leurs conteneurs existants ; aucune migration ni suppression Docker n’a été faite.
 
 Cette validation étend la couverture précédente à la délégation native. Elle ne prétend toujours pas terminer tous les benchmarks ou une installation multiplateforme propre.
+
+## Framework OMH et application Omher
+
+Omher 1.3.10 est installé depuis l’exécutable Windows officiel, dont le SHA-256 correspond à la fois au digest de l’asset publié et au fichier SHA256SUMS de la release. Le framework OMH reste enregistré dans le profil `workstation`. Les deux composants sont requis par [le périmètre du projet](required-deliverables.md) et le [suivi #65](https://github.com/mrchat345/bug-free-sniffle/issues/65).
+
+L’application Omher et son bridge Python ont été lancés avec le runtime Hermes existant ; un raccourci distinct « Omher - Oh My Hermes » est créé. Le launcher utilise le Python PM dont les imports nécessaires au bridge sont vérifiés, sans modifier les dépendances du runtime.
+
+`tests/smoke_omher_bridge.py` a ensuite testé le **bridge installé réel** avec son propre jeton en mémoire et un dossier synthétique dédié :
+
+- Version 1.3.10, bridge `real`, bot `workstation`, modèle `kc/nvidia/nemotron-3.5-lightning:free`.
+- Skill OMH `omh-routing` découvert ; tâche soumise par `chat.send` avec appels d’outils observés.
+- JSON et rapport Markdown créés puis contrôlés indépendamment : total 230, trois lignes, hardware 150 et software 80.
+- Session sauvegardée et rattachée par `folder.resume` avec historique présent et aucune nouvelle soumission.
+- Durée : 38,32 s ; événements de début/fin de tour, skills et outils observés.
+
+Le test ne lit pas le jeton du processus graphique et ne revendique pas une interaction automatisée avec la fenêtre Omher. Les vues de tâches et la validation visuelle exhaustive restent à vérifier avant clôture de #65. Le routeur Docker existant est conservé.

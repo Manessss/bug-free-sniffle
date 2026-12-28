@@ -2,7 +2,7 @@
 
 ## Prototype utilisable
 
-L’[interface officielle Hermes](docs/official-webapp.md) utilise le profil OMH configuré et votre OmniRoute existant : `start-workstation.ps1` ouvre Hermes Desktop sur Windows, `start-workstation.ps1 -Web` ouvre la Webapp officielle. Le [prototype local](docs/prototype.md) reste accessible explicitement avec `start-workstation.ps1 -Prototype`. Pour configurer un nouveau poste : `py -3 workstation.py setup --hermes-config <votre-config-Hermes> --model <votre-modèle>`, puis `py -3 workstation.py demo`.
+La cible comprend [le framework OMH et l’application graphique Omher](docs/omher.md), tous deux reliés à votre Hermes et votre OmniRoute existants. `start-workstation.ps1` ouvre Omher ; `-Hermes` ouvre Hermes Desktop standard et `-Web` sa Webapp. Le [prototype local](docs/prototype.md) reste accessible avec `-Prototype`. Pour configurer un nouveau poste : `py -3 workstation.py setup --hermes-config <votre-config-Hermes> --model <votre-modèle>`, puis `install-omher.ps1` et `start-omher.ps1`.
 
 ## Objective
 
