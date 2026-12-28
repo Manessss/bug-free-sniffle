@@ -1,5 +1,9 @@
 # Hermes + Oh My Hermes + OmniRoute: ChatGPT Productivity Roadmap
 
+## Prototype utilisable
+
+Le [prototype local](docs/prototype.md) permet d’exécuter une tâche Hermes avec OMH, d’observer les outils et de télécharger les livrables depuis `http://127.0.0.1:8766`. Il utilise l’OmniRoute que vous avez déjà lancé. Commencer par `py -3 workstation.py setup --hermes-config <votre-config-Hermes> --model <votre-modèle>`, puis `py -3 workstation.py demo` et `py -3 workstation.py serve`.
+
 ## Objective
 
 Build a reliable, general-purpose AI workstation around Hermes Agent, **Oh My Hermes (OMH) as the base operating and orchestration framework**, OmniRoute as the model gateway, and **Agent Master Skills as the community skill source**, using legitimate free-tier model access (e.g., Claude Sonnet 4.5, Qwen, and other available models). Aim for comparable **end-to-end task productivity**, not identical model intelligence or an imitation of the ChatGPT interface.
